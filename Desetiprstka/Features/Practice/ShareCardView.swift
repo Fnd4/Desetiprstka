@@ -9,7 +9,7 @@ struct ShareCardView: View {
     let accent: Color
 
     /// Adresa v patičce karty.
-    static let siteText = "desetiprstka.cz"
+    static let siteText = "desitca.cz"
     static let size = CGSize(width: 1080, height: 1080)
 
     private var isExam: Bool { result.mode == .exam }
