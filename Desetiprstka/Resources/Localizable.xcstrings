@@ -1123,24 +1123,24 @@
         }
       }
     },
-    "Desetiprstka": {
+    "Desítca": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desetiprstka"
+            "value": "Desítca"
           }
         }
       }
     },
-    "Desetiprstka záloha %@": {
+    "Desítca záloha %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desetiprstka backup %@"
+            "value": "Desítca backup %@"
           }
         }
       }
@@ -4951,13 +4951,13 @@
         }
       }
     },
-    "Tenhle soubor není záloha Desetiprstky.": {
+    "Tenhle soubor není záloha Desítcy.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This file isn't a Desetiprstka backup."
+            "value": "This file isn't a Desítca backup."
           }
         }
       }
@@ -5743,13 +5743,13 @@
         }
       }
     },
-    "Vítej v Desetiprstce": {
+    "Vítej v Desítce": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to Desetiprstka"
+            "value": "Welcome to Desítca"
           }
         }
       }
@@ -6568,13 +6568,13 @@
         }
       }
     },
-    "Záloha pochází z novější verze Desetiprstky (formát %lld). Aktualizuj aplikaci a zkus to znovu.": {
+    "Záloha pochází z novější verze Desítcy (formát %lld). Aktualizuj aplikaci a zkus to znovu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This backup comes from a newer version of Desetiprstka (format %lld). Update the app and try again."
+            "value": "This backup comes from a newer version of Desítca (format %lld). Update the app and try again."
           }
         }
       }
@@ -7169,6 +7169,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "🏆 New Personal Best"
+          }
+        }
+      }
+    },
+    "Sdílet výsledek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share result"
+          }
+        }
+      }
+    },
+    "Sdílet…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share…"
+          }
+        }
+      }
+    },
+    "Kopírovat obrázek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy image"
+          }
+        }
+      }
+    },
+    "Uložit jako obrázek…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as image…"
+          }
+        }
+      }
+    },
+    "Můj výsledek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My result"
           }
         }
       }

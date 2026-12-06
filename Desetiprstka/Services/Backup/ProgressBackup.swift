@@ -156,11 +156,11 @@ enum BackupError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notABackup:
-            String(localized: "Tenhle soubor není záloha Desetiprstky.")
+            String(localized: "Tenhle soubor není záloha Desítcy.")
         case .tampered:
             String(localized: "Záloha je poškozená nebo byla upravena, proto ji nejde obnovit.")
         case .newerVersion(let v):
-            String(localized: "Záloha pochází z novější verze Desetiprstky (formát \(v)). Aktualizuj aplikaci a zkus to znovu.")
+            String(localized: "Záloha pochází z novější verze Desítcy (formát \(v)). Aktualizuj aplikaci a zkus to znovu.")
         }
     }
 }
@@ -279,7 +279,7 @@ enum BackupService {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
-        return String(localized: "Desetiprstka záloha \(formatter.string(from: date))")
+        return String(localized: "Desítca záloha \(formatter.string(from: date))")
     }
 
     // MARK: Obnova

@@ -46,7 +46,7 @@ struct WelcomeView: View {
                 Image(systemName: "keyboard")
                     .font(.system(size: 40, weight: .light))
                     .foregroundStyle(theme.accent)
-                Text("Vítej v Desetiprstce")
+                Text("Vítej v Desítce")
                     .font(.largeTitle.weight(.bold))
                 Text("Naučíš se psát všemi deseti bez dívání na klávesnici. Cvičení se přizpůsobují tvému tempu a častěji opakují písmena, u kterých chybuješ.")
                     .foregroundStyle(.secondary)

@@ -75,6 +75,7 @@ struct ResultsView: View {
                     Button("Hotovo", action: onClose)
                         .keyboardShortcut(.cancelAction)
                     Button(result.mode.usesContinuousText ? String(localized: "Znovu") : String(localized: "Zopakovat stejný text"), action: onRetry)
+                    ShareResultButton(result: result)
                     Spacer()
                     Button(action: onNext) {
                         Text("Další cvičení")

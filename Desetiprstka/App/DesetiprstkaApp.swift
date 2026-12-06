@@ -14,7 +14,7 @@ struct DesetiprstkaApp: App {
     }
 
     var body: some Scene {
-        Window("Desetiprstka", id: "main") {
+        Window("Desítca", id: "main") {
             RootView()
                 .environment(appState)
                 .environment(themeManager)
