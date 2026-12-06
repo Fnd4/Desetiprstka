@@ -42,6 +42,27 @@ DMG="dist/Desetiprstka-$VER.dmg"
 hdiutil create -volname "Desetiprstka" -srcfolder "$ROOT" -ov -format UDZO "$DMG"
 rm -rf "$ROOT"
 [ -n "$IDENT" ] && codesign --timestamp -s "$IDENT" "$DMG"
+echo "== Notarizace =="
+# Přihlašovací údaje v Klíčence (jednou ručně):
+#   xcrun notarytool store-credentials "$NOTARY_PROFILE" --apple-id <apple-id> --team-id <team-id>
+NOTARY_PROFILE="${NOTARY_PROFILE:-desitca-notary}"
+NOTARIZED=0
+if [ -z "$IDENT" ]; then
+  echo "NOTARY_SKIPPED (chybí certifikát Developer ID Application)"
+elif ! xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1; then
+  echo "NOTARY_NO_PROFILE – v Klíčence chybí profil '$NOTARY_PROFILE'. Release zastaven."
+  echo "EXIT 1"; echo "DONE"; exit 0
+elif xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait 2>&1 | tee dist/notary.log \
+     | grep -q "status: Accepted"; then
+  xcrun stapler staple "$DMG" && xcrun stapler validate "$DMG" && NOTARIZED=1
+fi
+if [ -n "$IDENT" ] && [ "$NOTARIZED" != 1 ]; then
+  SUB=$(grep -m1 -E "^\s*id:" dist/notary.log | awk '{print $2}')
+  echo "NOTARY_FAILED – detail: xcrun notarytool log ${SUB:-<id>} --keychain-profile $NOTARY_PROFILE"
+  echo "Release zastaven, nic se nenahrálo."
+  echo "EXIT 1"; echo "DONE"; exit 0
+fi
+echo "NOTARIZED=$NOTARIZED"
 ls -la dist; shasum -a 256 "$DMG"
 spctl -a -vv -t install "$DMG" 2>&1
 echo "== Git =="
@@ -53,6 +74,11 @@ if [ -z "$(git config user.name)" ]; then echo "NO_GIT_IDENTITY"; else
   git add -A && git commit -q -m "Desetiprstka $VER" && echo "COMMIT OK"; git log --oneline | head -3
 fi
 echo "== GitHub =="
+if [ "$NOTARIZED" = 1 ]; then
+  NOTES="Stáhni Desetiprstka-$VER.dmg a přetáhni aplikaci do složky Aplikace. Aplikace je podepsaná a notarizovaná Applem."
+else
+  NOTES="Stáhni Desetiprstka-$VER.dmg, přetáhni aplikaci do složky Aplikace a při prvním spuštění povol ji v Nastavení systému → Soukromí a zabezpečení → Přesto otevřít."
+fi
 if ! command -v gh >/dev/null; then echo "GH_MISSING"
 elif ! gh auth status; then echo "GH_NOAUTH"
 else
@@ -60,7 +86,7 @@ else
     --description "Česká macOS aplikace pro výuku psaní všemi deseti"
   git push -u origin main && echo "PUSH OK"
   gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" "$DMG" --title "Desetiprstka $VER" \
-    --notes "První veřejná verze. Stáhni Desetiprstka-$VER.dmg, přetáhni aplikaci do složky Aplikace a při prvním spuštění povol ji v Nastavení systému → Soukromí a zabezpečení → Přesto otevřít."
+    --notes "$NOTES"
   gh repo view --json url -q .url
 fi
 echo "EXIT 0"; echo "DONE"
