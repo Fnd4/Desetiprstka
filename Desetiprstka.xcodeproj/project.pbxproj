@@ -9,18 +9,76 @@
 /* Begin PBXFileReference section */
 		DE5E7A0000000000000000A1 /* Desetiprstka.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Desetiprstka.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE5E7A0000000000000000A2 /* Desetiprstka.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Desetiprstka.entitlements; sourceTree = "<group>"; };
+		DE5E7A0000000000000000A3 /* DesetiprstkaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DesetiprstkaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DE5E7A0000000000000000B3 /* Exceptions for "Desetiprstka" folder in "DesetiprstkaTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Domain/Adaptive/AdaptiveEngine.swift,
+				Domain/Curriculum/Curriculum.swift,
+				Domain/Curriculum/Difficulty.swift,
+				Domain/Curriculum/PracticeLanguage.swift,
+				Domain/Exercise/CustomTextNormalizer.swift,
+				Domain/Exercise/EnglishWords.swift,
+				Domain/Exercise/Exercise.swift,
+				Domain/Exercise/ExerciseGenerator.swift,
+				Domain/Exercise/WeightedPicker.swift,
+				Domain/Exercise/WordBank.swift,
+				Domain/Exercise/WordBankExtended.swift,
+				Domain/Keyboard/Finger.swift,
+				Domain/Keyboard/KeyboardLayout.swift,
+				Domain/Modes/GameMode.swift,
+				Domain/Modes/ModeInsights.swift,
+				Domain/Modes/PracticeConfiguration.swift,
+				Domain/Progression/Achievements.swift,
+				Domain/Progression/DailyChallenge.swift,
+				Domain/Progression/NextStepAdvisor.swift,
+				Domain/Progression/PersonalRecords.swift,
+				Domain/Progression/PlayerLevel.swift,
+				Domain/Progression/Streak.swift,
+				Domain/Progression/Unlocks.swift,
+				Domain/Speed/SpeedDifficulty.swift,
+				Domain/Speed/SpeedUnit.swift,
+				Domain/Typing/ExamEvaluation.swift,
+				Domain/Typing/SessionResult.swift,
+				Domain/Typing/TypingEngine.swift,
+				Services/AppSettings.swift,
+				Services/Audio/SoundPack.swift,
+				Shared/Formatting.swift,
+				Theme/AppTheme.swift,
+				Theme/ThemeColors.swift,
+			);
+			target = DE5E7A0000000000000000E2 /* DesetiprstkaTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DE5E7A0000000000000000B1 /* Desetiprstka */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE5E7A0000000000000000B3 /* Exceptions for "Desetiprstka" folder in "DesetiprstkaTests" target */,
+			);
 			path = Desetiprstka;
+			sourceTree = "<group>";
+		};
+		DE5E7A0000000000000000B2 /* DesetiprstkaTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DesetiprstkaTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		DE5E7A0000000000000000C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE5E7A0000000000000000C4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -34,6 +92,7 @@
 			isa = PBXGroup;
 			children = (
 				DE5E7A0000000000000000B1 /* Desetiprstka */,
+				DE5E7A0000000000000000B2 /* DesetiprstkaTests */,
 				DE5E7A0000000000000000A2 /* Desetiprstka.entitlements */,
 				DE5E7A0000000000000000D2 /* Products */,
 			);
@@ -43,6 +102,7 @@
 			isa = PBXGroup;
 			children = (
 				DE5E7A0000000000000000A1 /* Desetiprstka.app */,
+				DE5E7A0000000000000000A3 /* DesetiprstkaTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,6 +132,28 @@
 			productReference = DE5E7A0000000000000000A1 /* Desetiprstka.app */;
 			productType = "com.apple.product-type.application";
 		};
+		DE5E7A0000000000000000E2 /* DesetiprstkaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE5E7A0000000000000000F3 /* Build configuration list for PBXNativeTarget "DesetiprstkaTests" */;
+			buildPhases = (
+				DE5E7A0000000000000000C5 /* Sources */,
+				DE5E7A0000000000000000C4 /* Frameworks */,
+				DE5E7A0000000000000000C6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DE5E7A0000000000000000B2 /* DesetiprstkaTests */,
+			);
+			name = DesetiprstkaTests;
+			packageProductDependencies = (
+			);
+			productName = DesetiprstkaTests;
+			productReference = DE5E7A0000000000000000A3 /* DesetiprstkaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -83,6 +165,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					DE5E7A0000000000000000E1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					DE5E7A0000000000000000E2 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -103,6 +188,7 @@
 			projectRoot = "";
 			targets = (
 				DE5E7A0000000000000000E1 /* Desetiprstka */,
+				DE5E7A0000000000000000E2 /* DesetiprstkaTests */,
 			);
 		};
 /* End PBXProject section */
@@ -115,10 +201,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE5E7A0000000000000000C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		DE5E7A0000000000000000C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE5E7A0000000000000000C5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -248,6 +348,38 @@
 			};
 			name = Release;
 		};
+		DE5E7A000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9Q57XU3JQN;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cz.frantisekpetran.DesetiprstkaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DE5E7A000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9Q57XU3JQN;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cz.frantisekpetran.DesetiprstkaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -265,6 +397,15 @@
 			buildConfigurations = (
 				DE5E7A000000000000000021 /* Debug */,
 				DE5E7A000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE5E7A0000000000000000F3 /* Build configuration list for PBXNativeTarget "DesetiprstkaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE5E7A000000000000000031 /* Debug */,
+				DE5E7A000000000000000032 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
