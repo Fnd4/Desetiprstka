@@ -8,8 +8,6 @@ struct ShareCardView: View {
     let result: SessionResult
     let accent: Color
 
-    /// Adresa v patičce karty.
-    static let siteText = "desitca.cz"
     static let size = CGSize(width: 1080, height: 1080)
 
     private var isExam: Bool { result.mode == .exam }
@@ -83,11 +81,6 @@ struct ShareCardView: View {
                             tint: .white)
                 }
 
-                Spacer().frame(height: 44)
-
-                Text(Self.siteText)
-                    .font(.system(size: 30, weight: .medium, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.5))
             }
             .padding(72)
         }

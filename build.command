@@ -14,6 +14,13 @@ echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$LOG"
 # Běžící instanci ukončíme – přepis binárky za běhu by ji shodil.
 pkill -x Desetiprstka 2>/dev/null; sleep 1
 if [ -f .clean ]; then rm -rf .build .clean; echo "CLEAN" >> "$LOG"; fi
+# Volitelně jen testy: touch .run-tests
+if [ -f .run-tests ]; then
+  rm -f .run-tests
+  xcodebuild test -project Desetiprstka.xcodeproj -scheme Desetiprstka -destination 'platform=macOS' \
+    -derivedDataPath "$PWD/.build/tests" >> "$LOG" 2>&1
+  echo "TESTS EXIT $?" >> "$LOG"; echo "DONE" >> "$LOG"; exit 0
+fi
 xcodebuild -project Desetiprstka.xcodeproj -target Desetiprstka -configuration Debug \
   SYMROOT="$PWD/.build" build >> "$LOG" 2>&1
 STATUS=$?

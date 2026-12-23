@@ -28,3 +28,4 @@ pull.log
 .lang-en
 # Poznámky pro Claude (osobní údaje, plány) – repo je veřejné
 CLAUDE.md
+.run-tests

@@ -4,6 +4,11 @@ cd "$(dirname "$0")"
 exec > release.log 2>&1
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 echo "START $(date)"
+# Vydává se jen čistý, commitnutý stav větve main.
+if [ "$(git rev-parse --abbrev-ref HEAD)" != "main" ] || [ -n "$(git status --porcelain)" ]; then
+  echo "ZASTAVENO: vydávej z větve main bez necommitnutých změn."; git status -sb
+  echo "EXIT 1"; echo "DONE"; exit 0
+fi
 echo "== Xcode =="
 mdfind "kMDItemCFBundleIdentifier == 'com.apple.dt.Xcode'"
 DEV=""
@@ -71,7 +76,7 @@ if [ -d .git ] && [ "$(git rev-list --count HEAD 2>/dev/null)" = "1" ] && git lo
 fi
 [ -d .git ] || git init -b main
 if [ -z "$(git config user.name)" ]; then echo "NO_GIT_IDENTITY"; else
-  git add -A && git commit -q -m "Desetiprstka $VER" && echo "COMMIT OK"; git log --oneline | head -3
+  git log --oneline | head -3
 fi
 echo "== GitHub =="
 if [ "$NOTARIZED" = 1 ]; then
@@ -85,7 +90,7 @@ else
   git remote get-url origin >/dev/null 2>&1 || gh repo create Desetiprstka --public --source=. --remote=origin \
     --description "Česká macOS aplikace pro výuku psaní všemi deseti"
   git push -u origin main && echo "PUSH OK"
-  gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" "$DMG" --title "Desetiprstka $VER" \
+  gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" "$DMG" --title "Desítca $VER" \
     --notes "$NOTES"
   gh repo view --json url -q .url
 fi

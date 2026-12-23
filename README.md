@@ -1,4 +1,6 @@
-# Desetiprstka ⌨️
+# Desítca ⌨️
+
+*Dříve Desetiprstka.*
 
 Česká aplikace pro Mac, která tě naučí psát všemi deseti. Nativní Swift + SwiftUI + SwiftData, bez backendu, data zůstávají v Macu.
 
