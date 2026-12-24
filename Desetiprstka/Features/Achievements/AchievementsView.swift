@@ -111,7 +111,7 @@ private struct AchievementCard: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let unlockedAt {
-                    Text("Odemčeno \(unlockedAt.formatted(date: .abbreviated, time: .omitted))")
+                    Text("Odemčeno \(Format.day(unlockedAt))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .padding(.top, 2)

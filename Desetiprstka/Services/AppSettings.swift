@@ -17,6 +17,9 @@ enum SettingsKey {
     static let lastExamDuration = "modes.examDuration"
     static let lastSpeedTestDuration = "modes.speedTestDuration"
     static let customText = "modes.customText"
+    /// Jméno a třída na protokolu Zkoušky.
+    static let examStudentName = "exam.studentName"
+    static let examClassName = "exam.className"
     static let speedUnit = "settings.speedUnit"
     static let metronomeEnabled = "audio.metronome"
 }

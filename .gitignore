@@ -29,3 +29,5 @@ pull.log
 # Poznámky pro Claude (osobní údaje, plány) – repo je veřejné
 CLAUDE.md
 .run-tests
+.launch-args
+.defaults-backup.plist

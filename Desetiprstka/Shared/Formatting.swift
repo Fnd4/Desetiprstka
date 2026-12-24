@@ -2,17 +2,28 @@ import Foundation
 
 /// Jednotné formátování čísel v celé aplikaci.
 enum Format {
+    /// Čísla a data podle jazyka aplikace, ne podle regionu Macu. Texty mají čísla
+    /// napevno („do 0,3 %“) a vedle nich by „0.88 %“ vypadalo jako chyba.
+    static let locale: Locale = {
+        guard Bundle.main.preferredLocalizations.first == "en" else { return Locale(identifier: "cs_CZ") }
+        return Locale(identifier: Locale.current.region?.identifier == "GB" ? "en_GB" : "en_US")
+    }()
+
     static func wpm(_ value: Double) -> String {
         String(Int(value.rounded()))
     }
 
-    /// Desetinné číslo s českou čárkou (0,25).
+    /// Desetinné číslo (česky 0,25, anglicky 0.25).
     static func decimal(_ value: Double, digits: Int = 2) -> String {
-        value.formatted(.number.precision(.fractionLength(0...digits)).locale(.autoupdatingCurrent))
+        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
     }
 
+    /// Česky „97 %“, anglicky „97%“.
     static func percent(_ value: Double) -> String {
-        "\(Int((value * 100).rounded())) %"
+        var number = Int((value * 100).rounded())
+        // 100 % jen když je to opravdu bez chyby.
+        if number == 100, value < 1 { number = 99 }
+        return locale.language.languageCode == "en" ? "\(number)%" : "\(number) %"
     }
 
     static func duration(_ seconds: TimeInterval) -> String {
@@ -28,11 +39,11 @@ enum Format {
 
     /// Celé číslo s oddělovači tisíců (10 000).
     static func number(_ value: Double) -> String {
-        Int(value.rounded()).formatted(.number.locale(.autoupdatingCurrent))
+        Int(value.rounded()).formatted(.number.locale(locale))
     }
 
     static func number(_ value: Int) -> String {
-        value.formatted(.number.locale(.autoupdatingCurrent))
+        value.formatted(.number.locale(locale))
     }
 
     /// Reakční doba v milisekundách.
@@ -56,7 +67,13 @@ enum Format {
         }
     }
 
-    static func date(_ date: Date) -> String {
-        date.formatted(.dateTime.day().month(.abbreviated).hour().minute())
+    static func date(_ date: Date, withYear: Bool = false) -> String {
+        let style = Date.FormatStyle(locale: locale).day().month(.abbreviated).hour().minute()
+        return date.formatted(withYear ? style.year() : style)
+    }
+
+    /// „24. 12. 2026“
+    static func day(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale))
     }
 }

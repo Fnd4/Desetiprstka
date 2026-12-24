@@ -136,6 +136,36 @@ struct ExerciseGeneratorTests {
         #expect(missing.isEmpty, "\(language): \(missing.sorted())")
     }
 
+    /// Kdo zvolí „Už píšu všemi deseti“, musí umět napsat každý text Zkoušky.
+    @Test("Texty Zkoušky jdou napsat celé", arguments: PracticeLanguage.allCases)
+    func examPassagesAreTypeable(language: PracticeLanguage) {
+        let course = Course.course(for: language, layout: language.defaultLayout)
+        let generator = ExerciseGenerator(wordBank: language.wordBank)
+        let passages = generator.passages(knownKeys: PlacementTest.knownKeys(in: course))
+        #expect(passages.count == language.wordBank.passages.count)
+        #expect(passages.count >= 10)
+        #expect(passages.allSatisfy { $0.count >= 400 && $0.hasSuffix(".") && !$0.contains("  ") })
+    }
+
+    @Test func beginnersGetNoPassages() {
+        #expect(generator.passages(knownKeys: Self.homeRow).isEmpty)
+    }
+
+    @Test func sentencesDoNotRepeatAcrossBlocks() {
+        let keys = PlacementTest.knownKeys(in: Course.course(for: .czech, layout: .czechQWERTZ))
+        var rng = SeededGenerator(seed: 5)
+        var used = Set<String>()
+        for _ in 0..<20 {
+            let block = generator.makeExercise(
+                knownKeys: keys, difficulty: Difficulty(level: 12), weights: [:],
+                targetLength: 120, avoiding: used, using: &rng
+            )
+            #expect(used.isDisjoint(with: block.usedSentences))
+            used.formUnion(block.usedSentences)
+        }
+        #expect(used.count >= 40)
+    }
+
     @Test func contractionsNeedApostrophe() {
         let letters = Set("abcdefghijklmnopqrstuvwxyz".map(String.init))
         #expect(!GenerationContext(knownKeys: letters, weights: [:]).canType("don't"))

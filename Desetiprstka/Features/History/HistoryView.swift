@@ -108,7 +108,7 @@ struct HistoryView: View {
                     .font(.headline)
                 Spacer()
                 if !session.problemKeys.isEmpty {
-                    Text("Problémové klávesy: \(session.problemKeys.map { Curriculum.displayName(for: $0) }.joined(separator: ", "))")
+                    Text("Problémové klávesy: \(Curriculum.list(session.problemKeys))")
                         .font(.caption)
                         .foregroundStyle(.orange)
                 }

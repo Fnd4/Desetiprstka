@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		DE5E7A0000000000000000A1 /* Desetiprstka.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Desetiprstka.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE5E7A0000000000000000A1 /* Desítca.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Desítca.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DE5E7A0000000000000000A2 /* Desetiprstka.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Desetiprstka.entitlements; sourceTree = "<group>"; };
 		DE5E7A0000000000000000A3 /* DesetiprstkaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DesetiprstkaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,6 +22,7 @@
 				Domain/Curriculum/PracticeLanguage.swift,
 				Domain/Exercise/CustomTextNormalizer.swift,
 				Domain/Exercise/EnglishWords.swift,
+				Domain/Exercise/ExamTexts.swift,
 				Domain/Exercise/Exercise.swift,
 				Domain/Exercise/ExerciseGenerator.swift,
 				Domain/Exercise/WeightedPicker.swift,
@@ -36,6 +37,7 @@
 				Domain/Progression/DailyChallenge.swift,
 				Domain/Progression/NextStepAdvisor.swift,
 				Domain/Progression/PersonalRecords.swift,
+				Domain/Progression/PlacementTest.swift,
 				Domain/Progression/PlayerLevel.swift,
 				Domain/Progression/Streak.swift,
 				Domain/Progression/Unlocks.swift,
@@ -44,13 +46,28 @@
 				Domain/Typing/ExamEvaluation.swift,
 				Domain/Typing/SessionResult.swift,
 				Domain/Typing/TypingEngine.swift,
+				Models/LetterStat.swift,
+				Models/PlayerProgress.swift,
+				Models/PracticeSession.swift,
+				Models/UserProfile.swift,
 				Services/AppSettings.swift,
 				Services/Audio/SoundPack.swift,
+				Services/Backup/ProgressBackup.swift,
+				Services/Persistence.swift,
+				Services/ProgressStore.swift,
+				"Services/ProgressStore+Gamification.swift",
 				Shared/Formatting.swift,
 				Theme/AppTheme.swift,
 				Theme/ThemeColors.swift,
 			);
 			target = DE5E7A0000000000000000E2 /* DesetiprstkaTests */;
+		};
+		DE5E7A0000000000000000B4 /* Exceptions for "Desetiprstka" folder in "Desetiprstka" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CLAUDE.md,
+			);
+			target = DE5E7A0000000000000000E1 /* Desetiprstka */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -59,6 +76,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				DE5E7A0000000000000000B3 /* Exceptions for "Desetiprstka" folder in "DesetiprstkaTests" target */,
+				DE5E7A0000000000000000B4 /* Exceptions for "Desetiprstka" folder in "Desetiprstka" target */,
 			);
 			path = Desetiprstka;
 			sourceTree = "<group>";
@@ -101,7 +119,7 @@
 		DE5E7A0000000000000000D2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DE5E7A0000000000000000A1 /* Desetiprstka.app */,
+				DE5E7A0000000000000000A1 /* Desítca.app */,
 				DE5E7A0000000000000000A3 /* DesetiprstkaTests.xctest */,
 			);
 			name = Products;
@@ -129,7 +147,7 @@
 			packageProductDependencies = (
 			);
 			productName = Desetiprstka;
-			productReference = DE5E7A0000000000000000A1 /* Desetiprstka.app */;
+			productReference = DE5E7A0000000000000000A1 /* Desítca.app */;
 			productType = "com.apple.product-type.application";
 		};
 		DE5E7A0000000000000000E2 /* DesetiprstkaTests */ = {
@@ -301,6 +319,7 @@
 				DEVELOPMENT_TEAM = 9Q57XU3JQN;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = Desetiprstka;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Desítca";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -311,7 +330,8 @@
 				);
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = cz.frantisekpetran.Desetiprstka;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Desetiprstka;
+				PRODUCT_NAME = "Desítca";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -331,6 +351,7 @@
 				DEVELOPMENT_TEAM = 9Q57XU3JQN;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = Desetiprstka;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Desítca";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -341,7 +362,8 @@
 				);
 				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = cz.frantisekpetran.Desetiprstka;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Desetiprstka;
+				PRODUCT_NAME = "Desítca";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

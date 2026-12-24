@@ -215,7 +215,8 @@ enum ModeInsightsBuilder {
         return ModeInsight(
             mode: .practice,
             personalBestLabel: String(localized: "PB"),
-            personalBest: best.map { "\(SpeedUnit.current.label($0))" },
+            // Rekord je společný pro všechny režimy – bez odehraného cvičení by tu mátl.
+            personalBest: sessions.isEmpty ? nil : best.map { SpeedUnit.current.label($0) },
             goal: goal,
             detail: "\(input.difficulty.title) · \(input.difficulty.stage.title)",
             badge: badge,

@@ -6,24 +6,30 @@ import Foundation
 struct WordBank: Sendable {
     let words: [String]
     let sentences: [String]
+    /// Souvislé texty pro Zkoušku.
+    let passages: [String]
 
-    init(words: [String], sentences: [String]) {
+    init(words: [String], sentences: [String], passages: [String] = []) {
         // Normalizace, deduplikace, jen malá písmena ve slovech.
         var seen = Set<String>()
         self.words = words
             .map { $0.precomposedStringWithCanonicalMapping.lowercased() }
             .filter { !$0.isEmpty && seen.insert($0).inserted }
         self.sentences = sentences.map { $0.precomposedStringWithCanonicalMapping }
+        self.passages = passages.map { $0.precomposedStringWithCanonicalMapping }
     }
 
     /// Slovník pro jazyk cvičení z Nastavení.
     static var current: WordBank { PracticeLanguage.current.wordBank }
 
-    static let english = WordBank(words: EnglishWords.words, sentences: EnglishWords.sentences)
+    static let english = WordBank(
+        words: EnglishWords.words, sentences: EnglishWords.sentences, passages: ExamTexts.english
+    )
 
     static let czech = WordBank(
         words: CzechWords.all + CzechWordsExtended.words,
-        sentences: CzechWords.sentences + CzechWordsExtended.sentences
+        sentences: CzechWords.sentences + CzechWordsExtended.sentences,
+        passages: ExamTexts.czech
     )
 }
 

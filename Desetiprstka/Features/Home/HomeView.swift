@@ -416,7 +416,7 @@ struct HomeView: View {
 
                 HStack {
                     if !weak.isEmpty {
-                        Label("Častěji chybuješ u: \(weak.map { Curriculum.displayName(for: $0) }.joined(separator: ", "))",
+                        Label("Častěji chybuješ u: \(Curriculum.list(weak))",
                               systemImage: "exclamationmark.triangle")
                             .font(.caption)
                             .foregroundStyle(.orange)

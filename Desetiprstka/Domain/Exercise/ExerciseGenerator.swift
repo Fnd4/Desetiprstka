@@ -12,7 +12,8 @@ struct ExerciseGenerator {
         knownKeys: Set<String>,
         difficulty: Difficulty,
         weights: [String: Double],
-        targetLength: Int
+        targetLength: Int,
+        avoiding usedSentences: Set<String> = []
     ) -> Exercise {
         var rng = SystemRandomNumberGenerator()
         return makeExercise(
@@ -20,8 +21,15 @@ struct ExerciseGenerator {
             difficulty: difficulty,
             weights: weights,
             targetLength: targetLength,
+            avoiding: usedSentences,
             using: &rng
         )
+    }
+
+    /// Souvislé texty, které jde napsat známými klávesami (pro Zkoušku), v náhodném pořadí.
+    func passages(knownKeys: Set<String>) -> [String] {
+        let context = GenerationContext(knownKeys: knownKeys, weights: [:])
+        return wordBank.passages.filter { context.canType($0) }.shuffled()
     }
 
     func makeExercise<G: RandomNumberGenerator>(
@@ -29,6 +37,7 @@ struct ExerciseGenerator {
         difficulty: Difficulty,
         weights: [String: Double],
         targetLength: Int,
+        avoiding usedSentences: Set<String> = [],
         using rng: inout G
     ) -> Exercise {
         let context = GenerationContext(knownKeys: knownKeys, weights: weights)
@@ -46,7 +55,9 @@ struct ExerciseGenerator {
             let lengths: [ClosedRange<Int>] = [5...6, 5...8, 6...12]
             text = makeWords(context, lengths: lengths[sub], target: target, rng: &rng)
         case .sentences:
-            text = makeSentences(context, subLevel: sub, target: target, rng: &rng)
+            let result = makeSentences(context, subLevel: sub, target: target, avoiding: usedSentences, rng: &rng)
+            return Exercise(text: result.text, difficulty: difficulty, focusKeys: context.focusKeys,
+                            usedSentences: result.used)
         }
 
         return Exercise(text: text, difficulty: difficulty, focusKeys: context.focusKeys)
@@ -231,23 +242,31 @@ struct ExerciseGenerator {
         _ ctx: GenerationContext,
         subLevel: Int,
         target: Int,
+        avoiding usedSentences: Set<String>,
         rng: inout G
-    ) -> String {
-        var curated = wordBank.sentences
+    ) -> (text: String, used: Set<String>) {
+        let typeable = wordBank.sentences
             .compactMap { adapt($0, to: ctx) }
             .filter { ctx.canType($0) }
-            .shuffled(using: &rng)
+        var curated = typeable.filter { !usedSentences.contains($0) }
+        // Vyčerpané věty se vrátí do hry, až když nezbývají žádné nové.
+        if curated.isEmpty { curated = typeable }
 
         let pool = wordBank.words.filter { ctx.canType($0) }
         let poolWeights = pool.map { ctx.wordWeight($0) }
+        // Skládané věty nedávají smysl. Pomáhají, jen dokud je hotových vět málo.
+        let synthesizedShare = typeable.count >= 60 ? 0.05 : 0.4
 
         var sentences: [String] = []
+        var used = Set<String>()
         var total = 0
 
         while total < target {
             let sentence: String
-            if !curated.isEmpty, Double.random(in: 0..<1, using: &rng) < 0.6 {
-                sentence = curated.removeLast()
+            if !curated.isEmpty, Double.random(in: 0..<1, using: &rng) >= synthesizedShare {
+                let index = WeightedPicker.pick(Array(curated.indices), using: &rng) { ctx.sentenceWeight(curated[$0]) } ?? 0
+                sentence = curated.remove(at: index)
+                used.insert(sentence)
             } else {
                 let wordCount = Int.random(in: (4 + subLevel)...(6 + subLevel), using: &rng)
                 sentence = synthesizeSentence(ctx, wordCount: wordCount, pool: pool, weights: poolWeights, rng: &rng)
@@ -255,7 +274,7 @@ struct ExerciseGenerator {
             sentences.append(sentence)
             total += sentence.count + 1
         }
-        return sentences.joined(separator: " ")
+        return (sentences.joined(separator: " "), used)
     }
 
     /// Upraví hotovou větu podle toho, co uživatel umí (velká písmena, interpunkce).
@@ -396,6 +415,14 @@ struct GenerationContext {
         let mean = values.reduce(0, +) / Double(values.count)
         let score = maximum * 0.7 + mean * 0.3
         return score * score
+    }
+
+    /// Váha věty: jak velkou část tvoří písmena, která potřebují procvičit.
+    func sentenceWeight(_ sentence: String) -> Double {
+        let values = sentence.filter { $0 != " " }.map { weight(of: $0) }
+        guard !values.isEmpty else { return 1 }
+        let mean = values.reduce(0, +) / Double(values.count)
+        return mean * mean
     }
 
     func canType(_ character: Character) -> Bool {

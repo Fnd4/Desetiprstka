@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "DE5E7A0000000000000000E1"
-               BuildableName = "Desetiprstka.app"
+               BuildableName = "Desítca.app"
                BlueprintName = "Desetiprstka"
                ReferencedContainer = "container:Desetiprstka.xcodeproj">
             </BuildableReference>
@@ -56,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DE5E7A0000000000000000E1"
-            BuildableName = "Desetiprstka.app"
+            BuildableName = "Desítca.app"
             BlueprintName = "Desetiprstka"
             ReferencedContainer = "container:Desetiprstka.xcodeproj">
          </BuildableReference>
@@ -73,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "DE5E7A0000000000000000E1"
-            BuildableName = "Desetiprstka.app"
+            BuildableName = "Desítca.app"
             BlueprintName = "Desetiprstka"
             ReferencedContainer = "container:Desetiprstka.xcodeproj">
          </BuildableReference>

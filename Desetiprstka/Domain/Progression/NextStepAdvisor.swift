@@ -70,10 +70,10 @@ enum NextStepAdvisor {
         }
 
         if !input.weakKeys.isEmpty {
-            let names = input.weakKeys.prefix(3).map { Curriculum.displayName(for: $0) }.joined(separator: ", ")
+            let names = Curriculum.list(input.weakKeys.prefix(3))
             return NextStep(
                 title: String(localized: "Procvič slabší klávesy"),
-                detail: String(localized: "Nejvíc chybuješ u \(names). Cvičení je bude zařazovat častěji."),
+                detail: String(localized: "Nejvíc chybuješ na klávesách: \(names). Cvičení je bude zařazovat častěji."),
                 symbol: "scope",
                 actionTitle: String(localized: "Procvičit"),
                 action: .startPractice(.adaptive)

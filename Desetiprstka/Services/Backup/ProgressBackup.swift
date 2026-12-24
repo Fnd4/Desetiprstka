@@ -143,7 +143,7 @@ struct ProgressBackup: Codable {
     /// Krátké shrnutí pro potvrzovací dialog.
     var summary: String {
         let level = PlayerLevel(totalXP: player?.totalXP ?? 0).level
-        let date = exportedAt.formatted(date: .long, time: .shortened)
+        let date = exportedAt.formatted(Date.FormatStyle(date: .long, time: .shortened, locale: Format.locale))
         return String(localized: "Záloha z \(date): \(sessions.count) cvičení, level \(level), \(achievements.count) odznaků.")
     }
 }
@@ -285,11 +285,12 @@ enum BackupService {
     // MARK: Obnova
 
     /// Pojistka: aktuální stav se před obnovou uloží do Application Support/Desetiprstka/Zálohy.
+    /// Jinou složku používají jen testy.
     @discardableResult
-    static func writeSafetyBackup(context: ModelContext) throws -> URL {
-        let base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                               appropriateFor: nil, create: true)
-        let folder = base.appendingPathComponent("Desetiprstka/Zálohy", isDirectory: true)
+    static func writeSafetyBackup(context: ModelContext, to customFolder: URL? = nil) throws -> URL {
+        let folder = try customFolder ?? FileManager.default
+            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+            .appendingPathComponent("Desetiprstka/Zálohy", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let stamp = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
         let url = folder.appendingPathComponent("před obnovou \(stamp).desetiprstka")
@@ -298,8 +299,13 @@ enum BackupService {
     }
 
     /// Nahradí veškerý progres obsahem zálohy.
-    static func restore(_ backup: ProgressBackup, context: ModelContext, defaults: UserDefaults = .standard) throws {
-        try writeSafetyBackup(context: context)
+    static func restore(
+        _ backup: ProgressBackup,
+        context: ModelContext,
+        defaults: UserDefaults = .standard,
+        safetyFolder: URL? = nil
+    ) throws {
+        try writeSafetyBackup(context: context, to: safetyFolder)
 
         try deleteAll(UserProfile.self, in: context)
         try deleteAll(PlayerProgress.self, in: context)

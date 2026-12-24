@@ -13,6 +13,7 @@ struct ResultsView: View {
     @AppStorage(SettingsKey.keyboardLayout) private var layoutKind: KeyboardLayoutKind = .czechQWERTZ
     @State private var speedApplied = false
     @State private var showsXPDetails = false
+    @State private var showsProtocol = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Mikroanimace po zobrazení výsledků.
     @State private var appeared = false
@@ -27,6 +28,10 @@ struct ResultsView: View {
         ScrollView {
             VStack(spacing: 20) {
                 header
+
+                if let placement = summary.placement {
+                    placementCard(placement)
+                }
 
                 if !outcome.newRecords.isEmpty {
                     personalBestCard
@@ -78,7 +83,7 @@ struct ResultsView: View {
                     ShareResultButton(result: result)
                     Spacer()
                     Button(action: onNext) {
-                        Text("Další cvičení")
+                        Text(summary.placement == nil ? String(localized: "Další cvičení") : String(localized: "Začít cvičit"))
                             .frame(minWidth: 160)
                     }
                     .buttonStyle(.borderedProminent)
@@ -91,6 +96,9 @@ struct ResultsView: View {
             .frame(maxWidth: .infinity)
         }
         .task { await animateIn() }
+        .sheet(isPresented: $showsProtocol) {
+            ExamProtocolSheet(result: result)
+        }
     }
 
     /// Krátký nástup výsledků; s Reduce Motion vše hned bez pohybu.
@@ -287,6 +295,11 @@ struct ResultsView: View {
                     Label(step, systemImage: "arrow.up.right")
                         .font(.callout)
                 }
+                Button {
+                    showsProtocol = true
+                } label: {
+                    Label("Protokol pro učitele…", systemImage: "doc.text")
+                }
                 Text("Známka je orientační (1: 250+ čistých úh./min a do 0,3 % chyb, 2: 200+ a 0,5 %, 3: 150+ a 1 %, 4: 100+ a 2 %). Školy mají vlastní tabulky podle ročníku.")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
@@ -468,6 +481,23 @@ struct ResultsView: View {
     }
 
     // MARK: - Výuka
+
+    private func placementCard(_ placement: PlacementTest.Placement) -> some View {
+        Card(title: String(localized: "Nastaveno podle tebe"), systemImage: "wand.and.stars") {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 16) {
+                    StatTile(title: String(localized: "Cílová rychlost"), value: placement.speed.label,
+                             systemImage: "speedometer", tint: theme.accent, size: 22)
+                    StatTile(title: String(localized: "Obtížnost textu"), value: placement.difficulty.stage.title,
+                             systemImage: placement.difficulty.stage.symbol, tint: theme.accent, size: 22)
+                }
+                Text("Obojí se dál přizpůsobuje podle výsledků. Rychlost kdykoliv změníš na hlavní obrazovce.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
 
     private func levelCard(_ evaluation: AdaptiveEngine.Evaluation) -> some View {
         let symbol: String

@@ -82,6 +82,7 @@ struct PracticeView: View {
         .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: showsKeyboard)
         .animation(reduceMotion ? nil : .smooth(duration: 0.2), value: showsHands)
         .onKeyDown(handleKeyDown)
+        .typingAutopilot(viewModel)
         .task(id: engine.milestonePulse) {
             guard engine.milestonePulse > 0, let milestone = engine.comboMilestone else { return }
             withAnimation(reduceMotion ? nil : .snappy) { visibleMilestone = milestone }
@@ -269,9 +270,9 @@ struct PracticeView: View {
 
     private var subtitle: String {
         var parts = [viewModel.plan.difficulty.title, viewModel.plan.speed.label]
-        let focus = viewModel.exercise.focusKeys.map { Curriculum.displayName(for: $0) }
+        let focus = viewModel.exercise.focusKeys
         if !focus.isEmpty {
-            parts.append(String(localized: "procvičujeme \(focus.joined(separator: ", "))"))
+            parts.append(String(localized: "procvičujeme \(Curriculum.list(focus))"))
         }
         return parts.joined(separator: " · ")
     }

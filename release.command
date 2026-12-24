@@ -1,5 +1,6 @@
 #!/bin/bash
-# Release build Desetiprstky → dist/Desetiprstka-<verze>.dmg. Log: release.log
+# Release build Desítcy → dist/Desitca.dmg. Log: release.log
+# Jméno souboru je bez verze, aby odkaz releases/latest/download/Desitca.dmg na webu platil pořád.
 cd "$(dirname "$0")"
 exec > release.log 2>&1
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -35,16 +36,20 @@ fi
 echo "== Build =="
 xcodebuild -project Desetiprstka.xcodeproj -target Desetiprstka -configuration Release \
   SYMROOT="$PWD/.build/release" ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO "${SIGN[@]}" build | tail -30
-APP=".build/release/Release/Desetiprstka.app"
+APP=".build/release/Release/Desítca.app"
 [ -d "$APP" ] || { echo "EXIT 1 (app chybí)"; echo DONE; exit 0; }
+# Soukromé poznámky nesmí do veřejného .dmg.
+if find "$APP" -name "*.md" | grep -q .; then
+  echo "ZASTAVENO: v aplikaci jsou poznámky:"; find "$APP" -name "*.md"; echo "EXIT 1"; echo "DONE"; exit 0
+fi
 VER=$(defaults read "$PWD/$APP/Contents/Info" CFBundleShortVersionString 2>/dev/null || echo 1.0)
 echo "VERSION=$VER"; lipo -archs "$APP/Contents/MacOS/Desetiprstka"
 codesign -dv --verbose=2 "$APP" 2>&1 | grep -E "Authority|Signature|TeamIdentifier|Runtime|flags"
 codesign --verify --deep --strict "$APP" && echo "VERIFY OK"
 echo "== DMG =="
 ROOT=dist/dmgroot; mkdir -p "$ROOT"; cp -R "$APP" "$ROOT/"; ln -s /Applications "$ROOT/Applications"
-DMG="dist/Desetiprstka-$VER.dmg"
-hdiutil create -volname "Desetiprstka" -srcfolder "$ROOT" -ov -format UDZO "$DMG"
+DMG="dist/Desitca.dmg"
+hdiutil create -volname "Desítca $VER" -srcfolder "$ROOT" -ov -format UDZO "$DMG"
 rm -rf "$ROOT"
 [ -n "$IDENT" ] && codesign --timestamp -s "$IDENT" "$DMG"
 echo "== Notarizace =="
@@ -80,9 +85,9 @@ if [ -z "$(git config user.name)" ]; then echo "NO_GIT_IDENTITY"; else
 fi
 echo "== GitHub =="
 if [ "$NOTARIZED" = 1 ]; then
-  NOTES="Stáhni Desetiprstka-$VER.dmg a přetáhni aplikaci do složky Aplikace. Aplikace je podepsaná a notarizovaná Applem."
+  NOTES="Stáhni Desitca.dmg a přetáhni aplikaci do složky Aplikace. Aplikace je podepsaná a notarizovaná Applem."
 else
-  NOTES="Stáhni Desetiprstka-$VER.dmg, přetáhni aplikaci do složky Aplikace a při prvním spuštění povol ji v Nastavení systému → Soukromí a zabezpečení → Přesto otevřít."
+  NOTES="Stáhni Desitca.dmg, přetáhni aplikaci do složky Aplikace a při prvním spuštění povol ji v Nastavení systému → Soukromí a zabezpečení → Přesto otevřít."
 fi
 if ! command -v gh >/dev/null; then echo "GH_MISSING"
 elif ! gh auth status; then echo "GH_NOAUTH"

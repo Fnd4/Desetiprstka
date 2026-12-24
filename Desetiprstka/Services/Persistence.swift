@@ -23,6 +23,10 @@ enum Persistence {
 
     /// Databáze uložená v ~/Library/Application Support (v sandboxu aplikace).
     static func makeContainer() -> ModelContainer {
+        #if DEBUG
+        // Ruční testování: prázdná databáze v paměti, skutečný postup zůstane nedotčený.
+        if ProcessInfo.processInfo.arguments.contains("--zkusebni-data") { return makePreviewContainer() }
+        #endif
         do {
             let url = try storeURL()
             backUpStoreIfNeeded(at: url)

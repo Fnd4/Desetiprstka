@@ -79,7 +79,7 @@ struct ModesView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Režimy")
                     .font(.title2.weight(.semibold))
-                Text("Všechny režimy používají jen písmena, která umíš. Obtížnost textu mění jen Practice.")
+                Text("Texty se skládají z písmen, která umíš – kromě Testu rychlosti a Vlastního textu. Obtížnost textu mění jen Practice.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }

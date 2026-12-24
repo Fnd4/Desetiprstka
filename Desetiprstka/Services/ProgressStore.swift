@@ -32,6 +32,14 @@ struct ProgressStore {
         save()
     }
 
+    /// Nastaví rychlost a obtížnost textu podle vstupního testu.
+    func apply(_ placement: PlacementTest.Placement) {
+        let profile = self.profile()
+        profile.level = placement.level
+        profile.goodStreak = 0
+        setSpeed(placement.speed)
+    }
+
     // MARK: - Známé klávesy
 
     /// Přepne klávesu. Vrací `false`, pokud by zůstalo příliš málo písmen.

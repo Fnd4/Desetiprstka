@@ -105,7 +105,7 @@ struct DailyChallenge: Equatable, Sendable {
     func formattedProgress(_ progress: Double) -> String {
         switch kind {
         case .reachWPM: String(localized: "\(Int(progress.rounded())) / \(Int(target)) WPM")
-        case .typeCharacters: String(localized: "\(Int(progress)) / \(Int(target)) znaků")
+        case .typeCharacters: String(localized: "\(Format.number(progress)) / \(Format.number(target)) znaků")
         case .accuracy: "\(Int((progress * 100).rounded())) / \(Int((target * 100).rounded())) %"
         case .maxErrors: progress >= 1 ? String(localized: "Splněno") : String(localized: "Zatím nesplněno")
         case .practiceMinutes: String(localized: "\(Int(progress)) / \(Int(target)) min")

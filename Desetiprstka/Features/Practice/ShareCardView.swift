@@ -45,7 +45,7 @@ struct ShareCardView: View {
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                     Spacer()
-                    Text(result.finishedAt.formatted(date: .abbreviated, time: .omitted))
+                    Text(Format.day(result.finishedAt))
                         .font(.system(size: 28, weight: .medium))
                         .foregroundStyle(.white.opacity(0.55))
                 }

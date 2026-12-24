@@ -28,7 +28,8 @@ echo "EXIT $STATUS" >> "$LOG"
 # Volitelný lokální hook (např. přepnutí jazyka pro test), není v gitu.
 [ -x .hooks.sh ] && ./.hooks.sh >> "$LOG" 2>&1
 if [ $STATUS -eq 0 ] && [ -f .run-after-build ]; then
-  open "$PWD/.build/Debug/Desetiprstka.app"
+  # .launch-args (není v gitu): např. „--zkusebni-data“ pro testování bez zápisu do skutečného postupu.
+  open "$PWD/.build/Debug/Desítca.app" --args $(cat .launch-args 2>/dev/null)
   echo "LAUNCHED" >> "$LOG"
 fi
 echo "DONE" >> "$LOG"

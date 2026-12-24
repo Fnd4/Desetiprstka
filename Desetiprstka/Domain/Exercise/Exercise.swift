@@ -6,6 +6,8 @@ struct Exercise: Equatable, Sendable {
     let difficulty: Difficulty
     /// Klávesy, na které se cvičení nejvíc zaměřuje (slabá nebo nová písmena).
     let focusKeys: [String]
+    /// Hotové věty ze slovníku použité v textu – aby se v dalším bloku neopakovaly.
+    var usedSentences: Set<String> = []
 
     var stage: ExerciseStage { difficulty.stage }
 }

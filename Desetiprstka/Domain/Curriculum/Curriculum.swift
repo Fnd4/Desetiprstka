@@ -171,6 +171,23 @@ enum Curriculum {
         }
     }
 
+    /// Výčet kláves uvnitř věty. Interpunkce slovem, jinak by vzniklo „,, B, Y“.
+    static func list(_ keys: some Sequence<String>) -> String {
+        keys.map { key in
+            switch key {
+            case ",": String(localized: "čárka")
+            case ".": String(localized: "tečka")
+            case "-": String(localized: "pomlčka")
+            case "'": String(localized: "apostrof")
+            case ";": String(localized: "středník")
+            case ":": String(localized: "dvojtečka")
+            case "\"": String(localized: "uvozovky")
+            default: displayName(for: key)
+            }
+        }
+        .joined(separator: ", ")
+    }
+
     /// Krátká rada k nové klávese.
     static func tip(for key: String, finger: Finger, layout: KeyboardLayoutKind = .current) -> String {
         let usesShift = key != shiftKey && (layout.layout.stroke(forLearnable: key)?.usesShift ?? false)

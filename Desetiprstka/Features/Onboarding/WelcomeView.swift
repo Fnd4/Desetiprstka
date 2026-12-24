@@ -11,6 +11,7 @@ struct WelcomeView: View {
     private enum Choice: CaseIterable, Identifiable {
         case beginner
         case homeRow
+        case experienced
         case custom
 
         var id: Self { self }
@@ -19,6 +20,7 @@ struct WelcomeView: View {
             switch self {
             case .beginner: String(localized: "Jsem úplný začátečník")
             case .homeRow: String(localized: "Znám základní řadu")
+            case .experienced: String(localized: "Už píšu všemi deseti")
             case .custom: String(localized: "Vyberu si písmena sám")
             }
         }
@@ -27,6 +29,7 @@ struct WelcomeView: View {
             switch self {
             case .beginner: String(localized: "Začneme klávesami F, J, D a K. Ke každé ti ukážu správný prst.")
             case .homeRow: String(localized: "Začneš s klávesami A S D F G H J K L.")
+            case .experienced: String(localized: "Půlminutový test ti nastaví rychlost i obtížnost.")
             case .custom: String(localized: "Otevřu přehled písmen a označíš, co už umíš.")
             }
         }
@@ -35,6 +38,7 @@ struct WelcomeView: View {
             switch self {
             case .beginner: "leaf"
             case .homeRow: "hand.raised"
+            case .experienced: "speedometer"
             case .custom: "slider.horizontal.3"
             }
         }
@@ -96,6 +100,9 @@ struct WelcomeView: View {
             store.completeOnboarding(knownKeys: Set(Curriculum.beginnerKeys), markAsIntroduced: false)
         case .homeRow:
             store.completeOnboarding(knownKeys: Set(Curriculum.homeRowKeys), markAsIntroduced: true)
+        case .experienced:
+            store.completeOnboarding(knownKeys: PlacementTest.knownKeys(), markAsIntroduced: true)
+            appState.startPractice(.placement)
         case .custom:
             store.completeOnboarding(knownKeys: Set(Curriculum.beginnerKeys), markAsIntroduced: false)
             appState.selection = .letters

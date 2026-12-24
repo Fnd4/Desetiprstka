@@ -243,17 +243,6 @@
         }
       }
     },
-    "%lld / %lld znaků": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld / %lld characters"
-          }
-        }
-      }
-    },
     "%lld bodů": {
       "extractionState": "manual",
       "localizations": {
@@ -279,6 +268,36 @@
     "%lld day streak": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld den v řadě"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dny v řadě"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dne v řadě"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dní v řadě"
+                }
+              }
+            }
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -499,6 +518,12 @@
     "Adaptive": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptivní"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -587,6 +612,12 @@
     "Automatic": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -697,6 +728,12 @@
     "Blue": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modrá"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -873,6 +910,12 @@
     "Custom": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vlastní"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1082,6 +1125,12 @@
     "Default": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Výchozí"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1511,6 +1560,12 @@
     "Easy": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lehká"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1621,6 +1676,12 @@
     "Green": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelená"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -1632,6 +1693,12 @@
     "Hard": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Těžká"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2006,6 +2073,12 @@
     "Klikni na Start Practice a začni. Výsledky se ti tady objeví hned po prvním cvičení.": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klikni na Začít cvičit. Výsledky se ti tady objeví hned po prvním cvičení."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -2850,17 +2923,6 @@
         }
       }
     },
-    "Nejvíc chybuješ u %@. Cvičení je bude zařazovat častěji.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You make the most mistakes on %@. Exercises will include them more often."
-          }
-        }
-      }
-    },
     "Nejvíc znaků v jednom cvičení": {
       "extractionState": "manual",
       "localizations": {
@@ -2930,6 +2992,12 @@
     "Normal": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Střední"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3392,6 +3460,12 @@
     "Orange": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oranžová"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3513,6 +3587,12 @@
     "Pink": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Růžová"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3777,6 +3857,12 @@
     "Practice": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cvičení"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -3964,6 +4050,12 @@
     "Purple": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fialová"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4294,6 +4386,12 @@
     "Red": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Červená"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4338,6 +4436,12 @@
     "Relaxed": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V klidu"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4789,6 +4893,12 @@
     "Start Practice": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začít cvičit"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -4866,6 +4976,12 @@
     "System": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podle systému"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -5871,17 +5987,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "All keys"
-          }
-        }
-      }
-    },
-    "Všechny režimy používají jen písmena, která umíš. Obtížnost textu mění jen Practice.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All modes use only the letters you know. Only Practice changes text difficulty."
           }
         }
       }
@@ -7165,6 +7270,12 @@
     "🏆 New Personal Best": {
       "extractionState": "manual",
       "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆 Nový osobní rekord"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
@@ -7246,6 +7357,397 @@
           "stringUnit": {
             "state": "translated",
             "value": "Characters you can't type on your keyboard were replaced with the closest match or left out."
+          }
+        }
+      }
+    },
+    "Nejvíc chybuješ na klávesách: %@. Cvičení je bude zařazovat častěji.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You make the most mistakes on: %@. Exercises will include them more often."
+          }
+        }
+      }
+    },
+    "Texty se skládají z písmen, která umíš – kromě Testu rychlosti a Vlastního textu. Obtížnost textu mění jen Practice.": {
+      "extractionState": "manual",
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texty se skládají z písmen, která umíš – kromě Testu rychlosti a Vlastního textu. Obtížnost textu mění jen Cvičení."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texts use only the letters you know – except for Speed Test and Custom Text. Only Practice changes the text difficulty."
+          }
+        }
+      }
+    },
+    "čárka": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "comma"
+          }
+        }
+      }
+    },
+    "tečka": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "period"
+          }
+        }
+      }
+    },
+    "pomlčka": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hyphen"
+          }
+        }
+      }
+    },
+    "apostrof": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apostrophe"
+          }
+        }
+      }
+    },
+    "středník": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "semicolon"
+          }
+        }
+      }
+    },
+    "dvojtečka": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "colon"
+          }
+        }
+      }
+    },
+    "uvozovky": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quotation mark"
+          }
+        }
+      }
+    },
+    "Nastaveno podle tebe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuned for you"
+          }
+        }
+      }
+    },
+    "Cílová rychlost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target speed"
+          }
+        }
+      }
+    },
+    "Obojí se dál přizpůsobuje podle výsledků. Rychlost kdykoliv změníš na hlavní obrazovce.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both keep adapting to your results. You can change the speed anytime on the home screen."
+          }
+        }
+      }
+    },
+    "Začít cvičit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start practicing"
+          }
+        }
+      }
+    },
+    "Už píšu všemi deseti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I already touch type"
+          }
+        }
+      }
+    },
+    "Půlminutový test ti nastaví rychlost i obtížnost.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 30-second test will set your speed and difficulty."
+          }
+        }
+      }
+    },
+    "Protokol pro učitele…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report for your teacher…"
+          }
+        }
+      }
+    },
+    "Protokol pro učitele": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report for your teacher"
+          }
+        }
+      }
+    },
+    "Protokol o opisu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typing test report"
+          }
+        }
+      }
+    },
+    "Jméno": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Třída": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class"
+          }
+        }
+      }
+    },
+    "Čisté úhozy za minutu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net keystrokes per minute"
+          }
+        }
+      }
+    },
+    "Hrubé úhozy za minutu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gross keystrokes per minute"
+          }
+        }
+      }
+    },
+    "Hrubé úhozy celkem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gross keystrokes in total"
+          }
+        }
+      }
+    },
+    "Počet chyb": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors"
+          }
+        }
+      }
+    },
+    "Čisté úhozy = hrubé úhozy − %lld za každou chybu. Shift se počítá jako úhoz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net keystrokes = gross keystrokes − %lld for each error. Shift counts as a keystroke."
+          }
+        }
+      }
+    },
+    "Nejčastější chyby: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most frequent errors: %@"
+          }
+        }
+      }
+    },
+    "Opsaný text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typed text"
+          }
+        }
+      }
+    },
+    "Podpis učitele": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teacher's signature"
+          }
+        }
+      }
+    },
+    "Doplň jméno a třídu a ulož PDF. Údaje zůstanou jen v tomhle Macu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your name and class, then save the PDF. The details stay on this Mac."
+          }
+        }
+      }
+    },
+    "Jméno a příjmení": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full name"
+          }
+        }
+      }
+    },
+    "Zavřít": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Uložit PDF…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save PDF…"
+          }
+        }
+      }
+    },
+    "PDF se nepodařilo uložit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the PDF"
+          }
+        }
+      }
+    },
+    "Zkus vybrat jinou složku.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try choosing a different folder."
+          }
+        }
+      }
+    },
+    "%@ / %@ znaků": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@ characters"
           }
         }
       }

@@ -15,9 +15,16 @@ struct PracticeConfiguration: Equatable, Sendable {
     var speedTestDuration: TimeAttackDuration = .seconds30
     /// Text pro režim Vlastní text.
     var customText: String?
+    /// Výsledek nastaví rychlost a obtížnost textu (první spuštění).
+    var isPlacement = false
 
     /// Okamžitý start bez nastavování.
     static let adaptive = PracticeConfiguration()
+
+    /// Vstupní test při prvním spuštění.
+    static let placement = PracticeConfiguration(
+        mode: .speedTest, speedTestDuration: PlacementTest.duration, isPlacement: true
+    )
 
     static func quick(
         _ mode: GameMode,

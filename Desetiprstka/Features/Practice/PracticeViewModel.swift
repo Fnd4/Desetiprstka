@@ -9,6 +9,8 @@ struct PracticeSummary {
     let recommendedKey: String?
     let outcome: SessionOutcome
     let plan: ResolvedPractice
+    /// Co nastavil vstupní test (jinak `nil`).
+    var placement: PlacementTest.Placement?
 }
 
 /// Řídí průběh cvičení ve všech režimech: představení nových kláves → psaní → výsledky.
@@ -37,7 +39,7 @@ final class PracticeViewModel {
     private(set) var wave = 1
     private(set) var lifeLostPulse = 0
 
-    private let configuration: PracticeConfiguration
+    private var configuration: PracticeConfiguration
     private let store: ProgressStore
     private let preferredLength: ExerciseLength
     private let generator = ExerciseGenerator()
@@ -47,10 +49,14 @@ final class PracticeViewModel {
 
     @ObservationIgnored private var weights: [String: Double]
     @ObservationIgnored private var timerTask: Task<Void, Never>?
+    @ObservationIgnored private var deadline: Date?
     @ObservationIgnored private var chunkEnds: [Int] = []
     @ObservationIgnored private var waveStartIndex = 0
     @ObservationIgnored private var waveStartDate: Date?
     @ObservationIgnored private var lastMilestonePulse = 0
+    /// Zkouška: texty, které ještě nepřišly na řadu.
+    @ObservationIgnored private var passages: [String] = []
+    @ObservationIgnored private var usedSentences: Set<String> = []
 
     init(
         store: ProgressStore,
@@ -110,6 +116,11 @@ final class PracticeViewModel {
     @discardableResult
     func handleInput(_ characters: String) -> Bool {
         guard case .typing = phase, !engine.isStopped else { return false }
+        // Časovač se může o chvilku opozdit – úhozy po limitu se nepočítají.
+        if let deadline, Date.now >= deadline {
+            timeUp(at: deadline)
+            return false
+        }
         let started = DispatchTime.now().uptimeNanoseconds
         let wasStarted = engine.isStarted
         let outcome = engine.type(characters)
@@ -153,6 +164,7 @@ final class PracticeViewModel {
     func cancel() {
         timerTask?.cancel()
         timerTask = nil
+        deadline = nil
         sound.stopMetronome()
     }
 
@@ -174,8 +186,13 @@ final class PracticeViewModel {
         phase = .typing
     }
 
-    /// Nové cvičení se stejnou konfigurací.
+    /// Nové cvičení se stejnou konfigurací. Po vstupním testu se začne opravdu cvičit.
     func nextExercise() {
+        if configuration.isPlacement { configuration = .adaptive }
+        startNewText()
+    }
+
+    private func startNewText() {
         cancel()
         let setup = Self.prepare(
             store: store,
@@ -196,7 +213,7 @@ final class PracticeViewModel {
     /// Stejný text znovu od začátku (nekonečné režimy dostanou nový text).
     func restart() {
         if mode.usesContinuousText {
-            nextExercise()
+            startNewText()
             return
         }
         cancel()
@@ -224,6 +241,8 @@ final class PracticeViewModel {
         waveStartDate = nil
         lastMilestonePulse = 0
         chunkEnds = [engine.characters.count]
+        usedSentences = exercise.usedSentences
+        passages = []
         if mode.usesContinuousText {
             appendChunk()
             // Dost textu dopředu hned od začátku (stránky v TypingTextView jsou pevné).
@@ -238,6 +257,7 @@ final class PracticeViewModel {
         }
         guard let limit = plan.timeLimit, let startedAt = engine.startedAt else { return }
         let deadline = startedAt.addingTimeInterval(limit)
+        self.deadline = deadline
         timerTask?.cancel()
         timerTask = Task { [weak self] in
             let delay = max(deadline.timeIntervalSinceNow, 0)
@@ -310,6 +330,11 @@ final class PracticeViewModel {
 
     /// Připojí další blok textu (Survival: každý blok je o úroveň těžší).
     private func appendChunk() {
+        if let passage = nextPassage() {
+            engine.append(passage)
+            chunkEnds.append(engine.characters.count)
+            return
+        }
         let level: Int
         if mode == .survival {
             level = plan.difficulty.level + chunkEnds.count
@@ -320,10 +345,23 @@ final class PracticeViewModel {
             knownKeys: knownKeys,
             difficulty: Difficulty(level: level),
             weights: weights,
-            targetLength: plan.chunkLength
+            targetLength: plan.chunkLength,
+            avoiding: usedSentences
         )
+        usedSentences.formUnion(chunk.usedSentences)
         engine.append(chunk.text)
         chunkEnds.append(engine.characters.count)
+    }
+
+    /// Další souvislý text pro Zkoušku. `nil`, když ho uživatel ještě neumí celý napsat.
+    private func nextPassage() -> String? {
+        guard mode == .exam else { return nil }
+        if passages.isEmpty {
+            passages = generator.passages(knownKeys: knownKeys)
+            // Text, který se právě píše, dáme na konec.
+            if let current = passages.firstIndex(of: exercise.text) { passages.append(passages.remove(at: current)) }
+        }
+        return passages.isEmpty ? nil : passages.removeFirst()
     }
 
     private func finish(completed: Bool) {
@@ -365,7 +403,14 @@ final class PracticeViewModel {
             )
         }
 
-        let outcome = store.record(result, evaluation: evaluation)
+        var outcome = store.record(result, evaluation: evaluation)
+        var placement: PlacementTest.Placement?
+        if configuration.isPlacement, result.isFullExercise {
+            let measured = PlacementTest.placement(wpm: result.wpm, accuracy: result.accuracy)
+            store.apply(measured)
+            placement = measured
+            outcome.speedRecommendation = nil
+        }
         let recommended = adaptive.recommendNewKey(
             knownKeys: profile.activeKeySet,
             snapshots: store.snapshots(),
@@ -379,7 +424,8 @@ final class PracticeViewModel {
             evaluation: evaluation,
             recommendedKey: recommended,
             outcome: outcome,
-            plan: plan
+            plan: plan,
+            placement: placement
         ))
     }
 
@@ -445,7 +491,10 @@ final class PracticeViewModel {
             : adaptive.practiceWeights(knownKeys: known, snapshots: store.snapshots())
         let exercise: Exercise
         if plan.mode == .customText, let text = plan.customText, !text.isEmpty {
-            exercise = Exercise(text: text, difficulty: plan.difficulty, focusKeys: [])
+            // Uložený text mohl vzniknout na jiné klávesnici.
+            exercise = Exercise(text: CustomTextNormalizer.normalize(text), difficulty: plan.difficulty, focusKeys: [])
+        } else if plan.mode == .exam, let passage = generator.passages(knownKeys: known).first {
+            exercise = Exercise(text: passage, difficulty: plan.difficulty, focusKeys: [])
         } else {
             exercise = generator.makeExercise(
                 knownKeys: known,

@@ -46,9 +46,9 @@ enum RecordKind: String, CaseIterable, Identifiable, Codable, Sendable {
         switch self {
         case .bestWPM, .sprint: SpeedUnit.current.label(value)
         case .bestAccuracy: Format.percent(value)
-        case .longestCombo: String(localized: "\(Int(value)) znaků")
-        case .timeAttack15, .timeAttack30, .timeAttack60, .timeAttack120, .mostCharacters: String(localized: "\(Int(value)) znaků")
-        case .survival: String(localized: "\(Int(value)) bodů")
+        case .longestCombo: String(localized: "\(Format.number(value)) znaků")
+        case .timeAttack15, .timeAttack30, .timeAttack60, .timeAttack120, .mostCharacters: String(localized: "\(Format.number(value)) znaků")
+        case .survival: String(localized: "\(Format.number(value)) bodů")
         }
     }
 
