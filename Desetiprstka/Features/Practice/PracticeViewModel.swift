@@ -367,7 +367,7 @@ final class PracticeViewModel {
 
         let outcome = store.record(result, evaluation: evaluation)
         let recommended = adaptive.recommendNewKey(
-            knownKeys: profile.knownKeySet,
+            knownKeys: profile.activeKeySet,
             snapshots: store.snapshots(),
             lastResult: result
         )
@@ -439,7 +439,7 @@ final class PracticeViewModel {
             recentAccuracy: store.recentAccuracy()
         )
         // Test rychlosti používá celou abecedu a rovné váhy – výsledky jsou porovnatelné.
-        let known = plan.mode == .speedTest ? Curriculum.allLetters : profile.knownKeySet
+        let known = plan.mode == .speedTest ? Curriculum.allLetters : profile.activeKeySet
         let weights = plan.mode == .speedTest
             ? [:]
             : adaptive.practiceWeights(knownKeys: known, snapshots: store.snapshots())
@@ -454,8 +454,8 @@ final class PracticeViewModel {
                 targetLength: plan.targetLength
             )
         }
-        // Vlastní text a Zkouška nepřerušují úvodem nových písmen.
-        let skipsIntro = plan.mode == .customText || plan.mode == .speedTest
+        // Vlastní text, Zkouška a Test rychlosti nepřerušují úvodem nových písmen.
+        let skipsIntro = plan.mode == .customText || plan.mode == .speedTest || plan.mode == .exam
         let newKeys = skipsIntro ? [] : Curriculum.sorted(known.subtracting(profile.introducedKeys))
         return Setup(exercise: exercise, knownKeys: known, newKeys: newKeys, plan: plan, weights: weights)
     }

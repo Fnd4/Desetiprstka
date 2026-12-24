@@ -25,5 +25,9 @@ final class UserProfile {
     }
 
     var knownKeySet: Set<String> { Set(knownKeys) }
+
+    /// Známé klávesy, které existují v aktuální osnově (jazyk cvičení + klávesnice).
+    /// Po přepnutí na anglickou klávesnici tak do cvičení neproniknou ě, š, č…
+    var activeKeySet: Set<String> { knownKeySet.intersection(Curriculum.allKeySet) }
     var difficulty: Difficulty { Difficulty(level: level) }
 }

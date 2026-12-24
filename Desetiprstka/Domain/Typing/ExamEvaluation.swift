@@ -71,8 +71,9 @@ struct ExamEvaluation: Equatable, Sendable {
             if errorPercent > requirement.errorPercent {
                 parts.append(String(localized: "chybovost pod \(Format.decimal(requirement.errorPercent)) %"))
             }
-            guard !parts.isEmpty else { return nil }
-            return String(localized: "Na \(better.rawValue) (\(better.title.lowercased())): ") + parts.joined(separator: " a ")
+            guard let first = parts.first else { return nil }
+            let steps = parts.count > 1 ? String(localized: "\(first) a \(parts[1])") : first
+            return String(localized: "Na \(better.rawValue) (\(better.title.lowercased())): ") + steps
         }
     }
 }

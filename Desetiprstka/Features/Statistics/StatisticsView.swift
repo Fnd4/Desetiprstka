@@ -240,7 +240,7 @@ private struct KeyStatisticsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 KeyboardView(
                     layout: layoutKind.layout,
-                    knownKeys: profiles.first?.knownKeySet ?? [],
+                    knownKeys: profiles.first?.activeKeySet ?? [],
                     heatmap: accuracy,
                     selectedKey: selectedKey,
                     onSelect: { key in

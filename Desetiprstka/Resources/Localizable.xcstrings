@@ -2537,7 +2537,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For %lld (%@):"
+            "value": "For %lld (%@): "
           }
         }
       }
@@ -7224,6 +7224,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "My result"
+          }
+        }
+      }
+    },
+    "%@ a %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "Znaky, které na tvé klávesnici nenapíšeš, se nahradily nejbližšími nebo vynechaly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Characters you can't type on your keyboard were replaced with the closest match or left out."
           }
         }
       }

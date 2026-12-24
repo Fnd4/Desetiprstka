@@ -115,6 +115,33 @@ struct ExerciseGeneratorTests {
         let allowed = Set(keys.compactMap(\.first)).union([" "])
         #expect(Set(exercise.text).isSubset(of: allowed))
     }
+
+    /// Každá klávesa osnovy se musí v textech opravdu objevit.
+    @Test("Osnova se dá procvičit celá", arguments: PracticeLanguage.allCases)
+    func everyCurriculumKeyIsGenerated(language: PracticeLanguage) {
+        let course = Course.course(for: language, layout: language.defaultLayout)
+        var rng = SeededGenerator(seed: 11)
+        var seen = Set<Character>()
+        for level in Self.levels {
+            for _ in 0..<40 {
+                seen.formUnion(ExerciseGenerator(wordBank: language.wordBank).makeExercise(
+                    knownKeys: course.allKeySet, difficulty: Difficulty(level: level),
+                    weights: [:], targetLength: 300, using: &rng
+                ).text)
+            }
+        }
+        let missing = course.allKeySet
+            .filter { $0 != Curriculum.shiftKey }
+            .filter { !seen.contains(Character($0)) }
+        #expect(missing.isEmpty, "\(language): \(missing.sorted())")
+    }
+
+    @Test func contractionsNeedApostrophe() {
+        let letters = Set("abcdefghijklmnopqrstuvwxyz".map(String.init))
+        #expect(!GenerationContext(knownKeys: letters, weights: [:]).canType("don't"))
+        #expect(GenerationContext(knownKeys: letters.union(["'"]), weights: [:]).canType("don't"))
+        #expect(GenerationContext(knownKeys: letters.union(["'", Curriculum.shiftKey]), weights: [:]).properCase("i'm") == "I'm")
+    }
 }
 
 @Suite("GenerationContext")

@@ -172,16 +172,17 @@ enum Curriculum {
     }
 
     /// Krátká rada k nové klávese.
-    static func tip(for key: String, finger: Finger) -> String {
-        let usesShift = key != shiftKey && (KeyboardLayoutKind.current.layout.stroke(forLearnable: key)?.usesShift ?? false)
+    static func tip(for key: String, finger: Finger, layout: KeyboardLayoutKind = .current) -> String {
+        let usesShift = key != shiftKey && (layout.layout.stroke(forLearnable: key)?.usesShift ?? false)
+        let isDigit = key.count == 1 && key.allSatisfy { ("0"..."9").contains($0) }
         switch key {
         case "f", "j":
             return String(localized: "Na klávesách F a J jsou hmatové výstupky. Podle nich najdeš základní polohu bez dívání.")
         case shiftKey:
             return String(localized: "Shift drž malíčkem ruky, která právě nepíše písmeno. Pro velké A tedy pravý Shift.")
-        case "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" where usesShift:
+        case _ where isDigit && usesShift:
             return String(localized: "Číslice jsou v horní řadě nad písmeny. Drž Shift malíčkem druhé ruky a \(finger.kindName.lowercased()) natáhni nahoru – pak se hned vrať na základní řadu.")
-        case "1", "2", "3", "4", "5", "6", "7", "8", "9", "0":
+        case _ where isDigit:
             return String(localized: "Číslice jsou v horní řadě nad písmeny. \(finger.kindName) natáhni nahoru, zmáčkni a hned se vrať na základní řadu.")
         case _ where usesShift:
             return String(localized: "Tenhle znak je na Shiftu. Shift drž malíčkem druhé ruky, znak napiš prstem \(finger.kindName.lowercased()).")

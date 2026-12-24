@@ -10,10 +10,8 @@ struct CustomTextEditor: View {
 
     let onStart: (String) -> Void
 
-    private var normalized: String { CustomTextNormalizer.normalize(draft) }
-    private var isValid: Bool { normalized.count >= CustomTextNormalizer.minLength }
-
     var body: some View {
+        let prepared = CustomTextNormalizer.prepare(draft)
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 ModeIcon(mode: .customText, size: 40)
@@ -50,7 +48,7 @@ struct CustomTextEditor: View {
                     }
                 }
 
-            info
+            info(for: prepared)
 
             HStack {
                 Button("Vložit ze schránky") {
@@ -64,15 +62,15 @@ struct CustomTextEditor: View {
                 Button("Zrušit", role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
                 Button {
-                    savedText = normalized
-                    onStart(normalized)
+                    savedText = prepared.text
+                    onStart(prepared.text)
                     dismiss()
                 } label: {
                     Label("Začít opis", systemImage: "play.fill")
                 }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
-                .disabled(!isValid)
+                .disabled(prepared.text.count < CustomTextNormalizer.minLength)
             }
         }
         .padding(22)
@@ -81,8 +79,8 @@ struct CustomTextEditor: View {
     }
 
     @ViewBuilder
-    private var info: some View {
-        let text = normalized
+    private func info(for prepared: CustomTextNormalizer.Prepared) -> some View {
+        let text = prepared.text
         let hard = CustomTextNormalizer.hardCharacters(in: text)
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 14) {
@@ -94,8 +92,13 @@ struct CustomTextEditor: View {
             }
             .font(.caption)
             .foregroundStyle(.secondary)
-            if text.count >= CustomTextNormalizer.maxLength {
+            if prepared.isTruncated {
                 Text("Text je dlouhý – použije se prvních \(Format.number(CustomTextNormalizer.maxLength)) znaků.")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+            if prepared.isSimplified {
+                Text("Znaky, které na tvé klávesnici nenapíšeš, se nahradily nejbližšími nebo vynechaly.")
                     .font(.caption)
                     .foregroundStyle(.orange)
             }

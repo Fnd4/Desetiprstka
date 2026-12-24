@@ -148,7 +148,7 @@ struct PracticeSetupView: View {
     }
 
     private var knownKeysEditor: some View {
-        let known = profiles.first?.knownKeySet ?? []
+        let known = profiles.first?.activeKeySet ?? []
         return FlowLayout(spacing: 6) {
             ForEach(Curriculum.orderedKeys, id: \.self) { key in
                 Button {

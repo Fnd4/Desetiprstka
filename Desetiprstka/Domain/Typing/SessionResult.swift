@@ -94,10 +94,10 @@ enum TypingMetrics {
 
     /// Počet úhozů pro znak na české klávesnici Macu (QWERTZ i QWERTY).
     /// Velká písmena, číslice a znaky na Shiftu = 2, mrtvé klávesy (ó, ď, ť, ň) = 2–3.
-    static func strokeCost(_ character: Character) -> Int {
+    static func strokeCost(_ character: Character, layout: KeyboardLayout = KeyboardLayoutKind.current.layout) -> Int {
         if character == " " { return 1 }
         // Znak, který zvolené rozložení zná: tolik úhozů, kolik kláves (písmeno, Shift).
-        if let stroke = KeyboardLayoutKind.current.layout.stroke(for: character) { return stroke.keys.count }
+        if let stroke = layout.stroke(for: character) { return stroke.keys.count }
         if let cost = deadKeyCosts[character] { return cost }
         if let lower = character.lowercased().first, lower != character, let cost = deadKeyCosts[lower] {
             return cost + 1
@@ -108,12 +108,13 @@ enum TypingMetrics {
     }
 
     static func strokes(in text: String) -> Int {
-        text.reduce(0) { $0 + strokeCost($1) }
+        let layout = KeyboardLayoutKind.current.layout
+        return text.reduce(0) { $0 + strokeCost($1, layout: layout) }
     }
 
     private static let shiftedSymbols: Set<Character> = ["%", "ˇ", "/", "(", "\"", "!", "?", ":", "_", "°", "'"]
     /// ´ + písmeno = 2, ˇ (Shift + ´) + písmeno = 3.
-    private static let deadKeyCosts: [Character: Int] = [
+    static let deadKeyCosts: [Character: Int] = [
         "ó": 2, "ä": 2, "ö": 2, "ü": 2, "ĺ": 2, "ŕ": 2,
         "ď": 3, "ť": 3, "ň": 3, "ľ": 3,
     ]

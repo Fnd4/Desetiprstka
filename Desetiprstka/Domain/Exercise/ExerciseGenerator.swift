@@ -139,7 +139,7 @@ struct ExerciseGenerator {
             }
             previous = base
 
-            let word = decorate(base, ctx: ctx, rng: &rng)
+            let word = decorate(ctx.properCase(base), ctx: ctx, rng: &rng)
             words.append(word)
             total += word.count + 1
 
@@ -189,7 +189,7 @@ struct ExerciseGenerator {
             result += ","
         } else if ctx.punctuation.contains("."), Double.random(in: 0..<1, using: &rng) < 0.08 {
             result += "."
-        } else if let mark = Array("?!:").filter({ ctx.punctuation.contains($0) }).randomElement(using: &rng),
+        } else if let mark = Array("?!:;").filter({ ctx.punctuation.contains($0) }).randomElement(using: &rng),
                   Double.random(in: 0..<1, using: &rng) < 0.05 {
             result.append(mark)
         }
@@ -269,6 +269,9 @@ struct ExerciseGenerator {
         if !ctx.punctuation.contains(":") {
             result = result.replacingOccurrences(of: ":", with: ctx.punctuation.contains(",") ? "," : "")
         }
+        if !ctx.punctuation.contains(";") {
+            result = result.replacingOccurrences(of: ";", with: ctx.punctuation.contains(",") ? "," : "")
+        }
         if !ctx.punctuation.contains(",") { result = result.replacingOccurrences(of: ",", with: "") }
         if !ctx.punctuation.contains(".") { result = result.replacingOccurrences(of: ".", with: "") }
         if !ctx.punctuation.contains("-"), result.contains("-") { return nil }
@@ -291,7 +294,7 @@ struct ExerciseGenerator {
             } else {
                 word = makePseudoWord(ctx, length: Int.random(in: 2...6, using: &rng), rng: &rng)
             }
-            words.append(word)
+            words.append(ctx.properCase(word))
             previous = word
         }
 
@@ -330,10 +333,10 @@ struct ExerciseGenerator {
 /// Co uživatel umí napsat a jak moc které písmeno potřebuje procvičit.
 struct GenerationContext {
     /// Interpunkce, která se přidává za slova a věty.
-    static let punctuationSet: Set<Character> = [".", ",", "-", "?", "!", ":"]
+    static let punctuationSet: Set<Character> = [".", ",", "-", "?", "!", ":", ";"]
     static let digitSet: Set<Character> = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
-    /// Další znaky (závorky, uvozovky, lomítko).
-    static let symbolSet: Set<Character> = ["(", ")", "\"", "/"]
+    /// Další znaky (závorky, uvozovky, lomítko, apostrof ve stažených tvarech).
+    static let symbolSet: Set<Character> = ["(", ")", "\"", "/", "'"]
     static let vowels: Set<Character> = ["a", "e", "i", "o", "u", "y", "á", "é", "ě", "í", "ó", "ú", "ů", "ý"]
     static let fallbackLetters: [Character] = ["f", "j"]
 
@@ -412,6 +415,11 @@ struct GenerationContext {
     func capitalized(_ text: String) -> String {
         guard let first = text.first, first.isASCII, first.isLetter else { return text }
         return first.uppercased() + String(text.dropFirst())
+    }
+
+    /// Anglické „i'm“ a „i've“ se píšou s velkým I (slovník drží jen malá písmena).
+    func properCase(_ word: String) -> String {
+        canCapitalize && word.hasPrefix("i'") ? capitalized(word) : word
     }
 
     func pickLetter<G: RandomNumberGenerator>(using rng: inout G, excluding excluded: Character? = nil) -> Character {

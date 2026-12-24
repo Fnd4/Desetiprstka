@@ -98,7 +98,7 @@ struct HomeView: View {
             streak: progress.displayedStreak,
             streakAtRisk: StreakTracker.isAtRisk(progress.streakState),
             recommendedKey: AdaptiveEngine().recommendNewKey(
-                knownKeys: profile.knownKeySet, snapshots: snapshots, recentAccuracy: recentAccuracy
+                knownKeys: profile.activeKeySet, snapshots: snapshots, recentAccuracy: recentAccuracy
             ),
             speedRecommendation: store.currentSpeedRecommendation(),
             weakKeys: weakKeys(for: profile),
@@ -433,7 +433,7 @@ struct HomeView: View {
     private func weakKeys(for profile: UserProfile) -> [String] {
         let snapshots = Dictionary(letterStats.map { ($0.key, $0.snapshot) }, uniquingKeysWith: { first, _ in first })
         return AdaptiveEngine()
-            .weakestKeys(knownKeys: profile.knownKeySet, snapshots: snapshots, limit: 4)
+            .weakestKeys(knownKeys: profile.activeKeySet, snapshots: snapshots, limit: 4)
             .map(\.key)
     }
 }

@@ -429,6 +429,8 @@ struct PracticeView: View {
         let modifiers = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
         // Zkratky s ⌘ a ⌃ necháme systému (⌘R, ⌘Q…).
         if modifiers.contains(.command) || modifiers.contains(.control) { return false }
+        // Podržená klávesa se opakuje sama – to není úhoz ani další chyba.
+        if event.isARepeat { return true }
 
         switch event.keyCode {
         case 53: // Esc
